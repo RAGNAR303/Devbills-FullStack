@@ -1,11 +1,16 @@
-import type { Date } from "firebase/ai";
 import type { Category, CategorySummary } from "./category";
 
-export enum TransactionType {
-  EXPENSE = "expense",
-  INCOME = "income",
-}
+// export enum TransactionType {
+//   EXPENSE = "expense",
+//   INCOME = "income",
+// }
 
+export const TransactionType = {
+  EXPENSE: "expense",
+  INCOME: "income",
+} as const;
+
+export type TransactionType = (typeof TransactionType)[keyof typeof TransactionType];
 // export type TransactionType = "income" | "expense";
 
 export interface Transaction {

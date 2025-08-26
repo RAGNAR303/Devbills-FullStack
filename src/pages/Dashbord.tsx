@@ -49,7 +49,7 @@ const Dashboard = () => {
   const [year, setYear] = useState<number>(currentDate.getFullYear());
   const [month, setMonth] = useState(currentDate.getMonth() + 1);
   const [summary, setSummary] = useState<TransactionSummary>(initialSummary);
-  const [monthlyItemData, setMonthlyItemData] = useState<MonthlyItem>([]);
+  const [monthlyItemData, setMonthlyItemData] = useState<MonthlyItem[]>([]);
 
   useEffect(() => {
     async function loadTransactionsSummary() {

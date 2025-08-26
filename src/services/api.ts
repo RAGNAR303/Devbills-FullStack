@@ -2,10 +2,16 @@ import axios, { type AxiosInstance, type InternalAxiosRequestConfig } from "axio
 // import { getAuth } from "firebase/auth";
 import { fireBaseAuth } from "../config/firebase";
 
+const apiKey = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
+
 export const api: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: apiKey,
   timeout: 10000, // 10 segundos
 });
+
+// api.ts
+
+// requisição
 
 // Interceptor para adicionar o token antes de cada requisição
 api.interceptors.request.use(
